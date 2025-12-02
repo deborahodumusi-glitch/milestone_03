@@ -1,0 +1,1286 @@
+/*
+===========================================
+RESTIFUL - SLEEP TRACKING WEB APPLICATION
+===========================================
+A modern, responsive website for tracking sleep patterns and improving rest quality.
+This stylesheet uses a mobile-first approach with progressive enhancement for larger screens.
+*/
+
+/* --- 1. GLOBAL STYLES & VARIABLES --- */
+
+/* 
+CSS Custom Properties (Variables)
+These variables make it easy to maintain consistent colors and fonts throughout the site.
+If you need to change the brand color, just update --primary-orange here!
+*/
+:root {
+    /* Primary brand colors - warm orange palette for energy and wellness */
+    --primary-orange: #F97316;
+    --primary-hover: #EA580C;
+
+    /* Background colors - clean and minimal */
+    --background-light: #FFFFFF;
+    --background-off-white: #F9FAFB;
+    --background-orange-light: #FFF7ED;
+
+    /* Text colors - ensuring good readability */
+    --text-dark: #111827;
+    --text-secondary: #374151;
+    --text-light-gray: #6B7280;
+
+    /* UI elements */
+    --border-color: #E5E7EB;
+
+    /* Footer specific colors */
+    --footer-bg: #111827;
+    --footer-text: #9CA3AF;
+
+    /* Typography - Inter font with system fallbacks */
+    --font-family-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 
+Universal Reset
+Removes default browser spacing and ensures consistent box-sizing across all elements
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Enable smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 
+Base body styles
+Sets up the foundation for the entire site with our custom font and colors
+*/
+body {
+    font-family: var(--font-family-main);
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    line-height: 1.6;
+    /* Comfortable reading line height */
+}
+
+/* 
+Container class
+Centers content and adds consistent padding on all pages
+Max-width prevents content from stretching too wide on large screens
+*/
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* 
+Image defaults
+Prevents images from overflowing their containers and maintains aspect ratio
+*/
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Remove default link underlines and inherit text color */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Remove default list styling */
+ul {
+    list-style: none;
+}
+
+
+/* --- 2. REUSABLE COMPONENTS --- */
+
+/*
+Button Styles
+These button classes can be used throughout the site for consistent styling.
+We have three variants: primary (orange), outline (white with border), and secondary (transparent)
+*/
+
+/* Base button styling - shared across all button types */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+    /* Smooth color transitions on hover */
+    border: 1px solid transparent;
+    gap: 8px;
+    /* Space between icon and text if present */
+}
+
+/* Primary button - main call-to-action style with orange background */
+.btn-primary {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    /* Darker orange on hover */
+}
+
+/* Outline button - subtle style for secondary actions */
+.btn-outline {
+    border-color: #D1D5DB;
+    background-color: var(--background-light);
+    color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+    background-color: var(--background-off-white);
+    /* Slight background change on hover */
+}
+
+/* Secondary button - minimal style with just a border */
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #D1D5DB;
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--background-off-white);
+}
+
+/*
+Tag Component
+Small pill-shaped badges used to label sections (like "Key Features")
+*/
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 99px;
+    /* Fully rounded ends */
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #FFEDD5;
+    background-color: var(--background-orange-light);
+    color: var(--primary-orange);
+}
+
+/*
+Section Header
+Centered header used at the top of major sections
+Includes a tag, heading, and description text
+*/
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 56px;
+    /* Center horizontally and add bottom spacing */
+}
+
+.section-header h2 {
+    font-size: 36px;
+    margin: 16px 0;
+    letter-spacing: -0.5px;
+    /* Tighter letter spacing for modern look */
+}
+
+.section-header p {
+    color: var(--text-light-gray);
+    font-size: 18px;
+}
+
+/* --- 3. HEADER & NAVIGATION --- */
+.header {
+    background: var(--background-light);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    background-color: var(--primary-orange);
+    border-radius: 6px;
+}
+
+.nav-links-desktop,
+.nav-buttons-desktop {
+    display: none;
+}
+
+.menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- 4. HERO SECTION (Homepage) --- */
+.hero-section {
+    padding: 64px 0;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-tagline {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--background-orange-light);
+    color: var(--primary-orange);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 24px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: none;
+    gap: 8px;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+    color: var(--text-dark);
+}
+
+.hero-content .highlight {
+    color: var(--primary-orange);
+    position: relative;
+    display: inline-block;
+}
+
+.hero-content .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-orange);
+    border-radius: 2px;
+}
+
+.hero-description {
+    font-size: 20px;
+    color: var(--text-light-gray);
+    max-width: 540px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 64px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+}
+
+.hero-image-wrapper img {
+    border-radius: 24px;
+}
+
+.hero-floating-card {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: white;
+    padding: 16px 24px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.floating-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--background-orange-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.floating-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+.floating-label {
+    font-size: 14px;
+    color: var(--text-light-gray);
+}
+
+.social-proof {
+    display: flex;
+    gap: 56px;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 40px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat strong {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--primary-orange);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat .star {
+    font-size: 28px;
+    color: var(--primary-orange);
+    margin-bottom: 4px;
+}
+
+.stat span {
+    font-size: 15px;
+    color: var(--text-light-gray);
+    font-weight: 500;
+}
+
+/* --- 5. FEATURES & OTHER HOMEPAGE SECTIONS --- */
+.features-section,
+.mission-vision-section,
+.reasons-section,
+.cta-section {
+    padding: 96px 0;
+}
+
+.features-section {
+    background-color: var(--background-off-white);
+}
+
+.reasons-section {
+    background-color: var(--background-off-white);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.feature-card {
+    background-color: var(--background-light);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(249, 115, 22, 0.15);
+    border-color: var(--primary-orange);
+}
+
+.feature-card:hover .icon-wrapper {
+    transform: scale(1.1);
+    background-color: var(--primary-orange);
+}
+
+.feature-card:hover .icon-wrapper svg path,
+.feature-card:hover .icon-wrapper svg polyline,
+.feature-card:hover .icon-wrapper svg circle {
+    stroke: white;
+}
+
+.icon-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background-orange-light);
+    color: var(--primary-orange);
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.feature-card p {
+    color: var(--text-light-gray);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.features-bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 900px;
+}
+
+.feature-card-small {
+    background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+    padding: 20px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.feature-card-small:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+}
+
+.feature-card-small:hover .icon-wrapper-small {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.icon-wrapper-small {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.feature-card-small h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: white;
+}
+
+.feature-card-small p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.mission-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.mission-card,
+.vision-card {
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.mission-card {
+    background-color: var(--background-off-white);
+}
+
+.vision-card {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+.icon-wrapper-alt {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--background-orange-light);
+    color: var(--primary-orange);
+    margin-bottom: 24px;
+}
+
+.icon-wrapper-alt.light {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.mission-card h3,
+.vision-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.mission-card p,
+.vision-card p {
+    margin-bottom: 24px;
+    opacity: 0.9;
+}
+
+.mission-card ul li,
+.vision-card ul li {
+    padding-left: 24px;
+    position: relative;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.mission-card ul li::before {
+    content: '•';
+    color: var(--primary-orange);
+    position: absolute;
+    left: 0;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.vision-card ul li::before {
+    content: '•';
+    color: white;
+    position: absolute;
+    left: 0;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.reason-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 16px;
+}
+
+.reason-icon {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.reason-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.reason-card p {
+    color: var(--text-light-gray);
+    font-size: 14px;
+}
+
+.cta-container {
+    text-align: center;
+}
+
+.cta-container h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* --- 6. DASHBOARD STYLES --- */
+/* 
+Styles specific to the Dashboard page (dashboard.html).
+Includes layout for stats, charts, and interactive elements.
+*/
+
+.dashboard-section {
+    padding: 64px 0;
+    background-color: var(--background-off-white);
+    /* Light gray background to distinguish from white cards */
+}
+
+.page-header {
+    margin-bottom: 48px;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 16px;
+    color: var(--text-light-gray);
+}
+
+/* 
+Snapshot Card
+The main summary card at the top of the dashboard.
+*/
+.dashboard-snapshot {
+    margin-bottom: 48px;
+}
+
+.dashboard-snapshot h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+.snapshot-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+}
+
+.snapshot-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.snapshot-header p {
+    font-size: 14px;
+    color: var(--text-light-gray);
+    margin-bottom: 32px;
+}
+
+/* Grid layout for the stats within the snapshot card */
+.snapshot-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.snapshot-stat h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.snapshot-stat .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.snapshot-stat .stat-hint {
+    font-size: 14px;
+    color: var(--text-light-gray);
+}
+
+/* Generic dashboard module container */
+.dashboard-module {
+    margin-bottom: 48px;
+}
+
+.dashboard-module h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--text-dark);
+}
+
+/* 
+Mood Selector
+Interactive emoji buttons for daily mood logging.
+*/
+.mood-selector {
+    display: flex;
+    gap: 16px;
+}
+
+.mood-btn {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mood-btn:hover {
+    border-color: var(--primary-orange);
+    background-color: var(--background-orange-light);
+    transform: scale(1.1);
+    /* Subtle grow effect on hover */
+}
+
+/* 
+Charts Grid
+Layout for the trend charts.
+*/
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.chart-placeholder {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+}
+
+/* Visual representation of a chart line using a gradient */
+.chart-line {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to right, transparent 0%, var(--background-orange-light) 50%, transparent 100%);
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.chart-placeholder p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* 
+Two Column Dashboard Layout
+Used for the Quick Log and Insights sections side-by-side.
+*/
+.dashboard-two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+/* Quick Log Form Styling */
+.quick-log-form {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.quick-log-form .form-group {
+    margin-bottom: 20px;
+}
+
+.quick-log-form label {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.quick-log-form .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-family-main);
+}
+
+.btn-add {
+    width: 100%;
+    background-color: white;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    padding: 12px 24px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add:hover {
+    background-color: var(--background-off-white);
+}
+
+/* Insights List Styling */
+.insights-list {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    list-style: none;
+}
+
+.insights-list li {
+    padding-left: 28px;
+    position: relative;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.insights-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Lightbulb icon for insights */
+.insights-list li::before {
+    content: '💡';
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* --- 7. CONTACT PAGE STYLES --- */
+/* 
+Styles specific to the Contact page (contact.html).
+*/
+
+.contact-section {
+    padding: 80px 0 120px;
+}
+
+.contact-header {
+    text-align: left;
+    margin-bottom: 48px;
+}
+
+.contact-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+}
+
+.contact-header p {
+    font-size: 16px;
+    color: var(--text-light-gray);
+    line-height: 1.6;
+}
+
+/* Centered card for the contact form */
+.contact-form-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 48px;
+    border-radius: 16px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-family-main);
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    /* Highlight border on focus */
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.btn-send {
+    width: 100%;
+    background-color: #D1D5DB;
+    color: var(--text-dark);
+    padding: 12px 24px;
+    font-weight: 600;
+    margin-bottom: 32px;
+}
+
+.btn-send:hover {
+    background-color: #9CA3AF;
+}
+
+/* Inline contact info below the form */
+.contact-info-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-color);
+}
+
+.contact-info-item-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-info-item-inline svg {
+    flex-shrink: 0;
+}
+
+.contact-info-item-inline span {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* --- 8. FOOTER --- */
+.footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding-top: 80px;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+}
+
+.footer-about p {
+    margin: 16px 0;
+    max-width: 300px;
+    font-size: 14px;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-links h4 {
+    color: white;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links ul a {
+    font-size: 14px;
+}
+
+.footer-links ul a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+    text-align: center;
+    padding: 24px 0;
+    margin-top: 48px;
+    font-size: 12px;
+}
+
+/* --- 8. FOOTER --- */
+/* 
+Global footer appearing on all pages.
+Contains links, resources, and contact info.
+*/
+.footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding-top: 80px;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+}
+
+.footer-about p {
+    margin: 16px 0;
+    max-width: 300px;
+    font-size: 14px;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-links h4 {
+    color: white;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links ul a {
+    font-size: 14px;
+}
+
+.footer-links ul a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+    text-align: center;
+    padding: 24px 0;
+    margin-top: 48px;
+    font-size: 12px;
+}
+
+/* --- 9. RESPONSIVE DESIGN --- */
+/* 
+Media queries to adapt the layout for different screen sizes.
+We use a mobile-first approach, so these queries handle tablet and desktop views.
+*/
+
+/* Mobile Adjustments (max-width: 767px) */
+@media (max-width: 767px) {
+    .hero-content h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .social-proof {
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .stat strong {
+        font-size: 28px;
+    }
+
+    .hero-floating-card {
+        left: 12px;
+        bottom: 12px;
+        padding: 12px 16px;
+    }
+
+    .floating-value {
+        font-size: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 28px;
+    }
+}
+
+/* Tablet and Desktop Adjustments (min-width: 768px) */
+@media (min-width: 768px) {
+
+    /* Hide mobile menu toggle */
+    .menu-toggle {
+        display: none;
+    }
+
+    /* Show desktop navigation links */
+    .nav-links-desktop {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .nav-links-desktop a {
+        color: var(--text-light-gray);
+        font-weight: 500;
+        font-size: 14px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid transparent;
+    }
+
+    .nav-links-desktop a:hover {
+        color: var(--primary-orange);
+    }
+
+    .nav-links-desktop a.active {
+        color: var(--primary-orange);
+        font-weight: 600;
+    }
+
+    /* Show desktop action buttons */
+    .nav-buttons-desktop {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Switch to 2-column layout for hero section */
+    .hero-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* 3-column grid for features */
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* 2-column grid for bottom features */
+    .features-bottom {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Dashboard grids */
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .snapshot-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-two-col {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Other section grids */
+    .reasons-grid,
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Full width card spans both columns */
+    .reason-card.full-width {
+        grid-column: 1 / -1;
+    }
+
+    /* 4-column footer layout */
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+}
+
+/* Large Desktop Adjustments (min-width: 1024px) */
+@media (min-width: 1024px) {
+    .hero-content h1 {
+        font-size: 64px;
+    }
+
+    .nav-links-desktop {
+        gap: 32px;
+    }
+
+    .mission-vision-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
